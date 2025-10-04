@@ -42,6 +42,8 @@ def arrow_to_timestamp(arrow_time: arrow.arrow.Arrow) -> int:
 
 
 def base_asset(symbol: str) -> str:
+    if '-' not in symbol:
+        return symbol
     return symbol.split('-')[0]
 
 
@@ -134,10 +136,14 @@ def dashy_to_underline(symbol: str) -> str:
 
 
 def get_base_asset(symbol: str) -> str:
+    if '-' not in symbol:
+        return symbol
     return symbol.split('-')[0]
 
 
 def get_quote_asset(symbol: str) -> str:
+    if '-' not in symbol:
+        return symbol
     return symbol.split('-')[1]
 
 
@@ -669,11 +675,9 @@ def python_version() -> tuple:
 
 
 def quote_asset(symbol: str) -> str:
-    try:
-        return symbol.split('-')[1]
-    except IndexError:
-        from jesse.exceptions import InvalidRoutes
-        raise InvalidRoutes(f"The symbol format is incorrect. Correct example: 'BTC-USDT'. Yours is '{symbol}'")
+    if '-' not in symbol:
+        return symbol
+    return symbol.split('-')[1]
 
 
 def random_str(num_characters: int = 8) -> str:
